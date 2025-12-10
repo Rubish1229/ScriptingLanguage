@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Form</h2>
+    <form id="myform">
+    <label for="username">username</label>
+    <input type="text" placeholder="enter name" id="username">
+    <label for="email">Email</label>
+    <input type="email" placeholder="enter email" id="email">
+    <button type="submit">SUBMIT</button>
+
+    <h5 id="output"></h5>
+    </form>
+     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <script>
+     
+           
+
+            $("#myform").submit(function(e){
+                 e.preventDefault();
+                let username=$("#username").val();
+                let email=$("#email").val();
+
+                $.ajax({
+                    url:"practise.php",
+                    type:"POST",
+                    key:$(this).serialize(),
+                    success:function(data){
+                        $("#output").html("<p style='color:green; font-size:20px;'>" + data + "</p>");
+                    }
+                    
+                })
+            });
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!-- Using jQuery’s $.ajax() method, submit a form without 
+reloading
+ the page and show success or error messages dynamically. -->
+
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <body>
+    <h4>Form </h4>
+    <form id="myForm">
+    <input type="text" name="username" placeholder="Enter username">
+    <input type="email" name="email" placeholder="Enter email">
+    <button type="submit">Submit</button>
+</form>
+
+<div id="status"></div>
+
+ <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+$("#myForm").submit(function(e){
+    e.preventDefault();
+
+    $.ajax({
+        url: "form.php",
+        type: "POST",
+        data: $(this).serialize(),
+        success: function(data){
+            $("#status").html("<p style='color:green'>" + data + "</p>");
+        },
+        error: function(){
+            $("#status").html("<p style='color:red'>Something went wrong!</p>");
+        }
+    });
+});
+</script>
+
+ </body>
+ </html>

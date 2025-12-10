@@ -1,0 +1,47 @@
+<!-- Create a list of items where each item has a 
+Delete button. Use jQuery AJAX to send the item ID to a 
+PHP file and remove that item from the page without refreshing. -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h4>List of fruits</h4>
+    <ul>
+        <li data-id="1">Apple <button class="del">REMOVE</button> </li>
+        <li data-id="2">Banana<button class="del">REMOVE</button> </li>
+        <li data-id="3">Mango <button class="del">REMOVE</button> </li>
+        <li data-id="4">Papaya <button class="del">REMOVE</button> </li>
+        <li data-id="5">Guava <button class="del">REMOVE</button> </li>
+    </ul>
+
+    <h4 id="output"></h4>
+
+
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $(".del").click(function(){
+                let li=$(this).closest("li");
+                let id=li.data("id");
+
+                $.ajax({
+                    url:"delete.php",
+                    type:"POST",
+                    data:{data:id},
+                    success:function(res){
+                        li.remove();
+                        $("#output").text(res);
+
+                    }
+                })
+            })
+        })
+    </script>
+
+</body>
+</html>

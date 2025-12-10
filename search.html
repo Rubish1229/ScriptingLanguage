@@ -1,0 +1,41 @@
+<!-- Create an AJAX-based search feature using jQuery where typing 
+in a text box sends the keyword to a PHP file and displays
+ matching results instantly without reloading the page -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Search feature</h2>
+   
+    <input type="text" placeholder="search" id="search">
+    <h5 id="result"></h5>
+    
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $('#search').keyup(function(){
+                let keyword=$(this).val();
+                $('#input').html("User's input : "+keyword);
+                
+                $.ajax({
+                    url:'search.php',
+                    type:'POST',
+                    data:{key:keyword},
+                    success:function(data){
+                        $('#result').html(data);
+                    }
+                });
+            
+            });
+        });
+        
+    </script>
+    
+</body>
+</html>

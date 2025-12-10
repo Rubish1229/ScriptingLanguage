@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <label for="name">Enter name : </label>
+    <input type="text" placeholder="name" id="name">
+    
+    <label for="age">Enter age : </label>
+    <input type="text" placeholder="age" id="age">
+
+    <button id="btn">Submit</button>
+    <h4 id="Output"></h4>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        $(document).ready(function(){
+            $('#btn').click(function(){
+                let name=$('#name').val();
+                let age=$('#age').val();
+
+                $.ajax({
+                    url:'insert.php',
+                    type:"POST",
+                    data:{stdName:name, stdAge:age},
+                    success:function(response) {
+                        $('#Output').html(response);
+                    }
+                })
+            })
+
+        })
+    </script>
+</body>
+</html>
